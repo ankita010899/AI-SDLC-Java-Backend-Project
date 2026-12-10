@@ -1,1 +1,1 @@
-rootProject.name = "backend-sdlc-orchestrator"
+rootProject.name = "AI-SDLC-Java-Backend-Project"
