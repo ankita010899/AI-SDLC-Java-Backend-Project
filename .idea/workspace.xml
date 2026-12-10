@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="1afb24d1-c2e2-46fe-b08c-8d1343aacc4e" name="Changes" comment="" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ExternalProjectsData">
+    <projectState path="$PROJECT_DIR$">
+      <ProjectState />
+    </projectState>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "mahadian"
+  }
+}]]></component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/ankita010899/AI-SDLC-Java-Backend-Project.git",
+    "accountId": "2a2bdc01-e282-49ed-a729-a67cde4a969d"
+  }
+}]]></component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0000000012376054" />
+      <entry key="MS500" value="1.0207931570164237" />
+      <entry key="S2" value="2.1791072015373403" />
+      <entry key="S5" value="5.255645545036109" />
+      <entry key="S10" value="8.388836770381666" />
+      <entry key="S30" value="12.197077866348426" />
+      <entry key="S60" value="13.503805657941143" />
+      <entry key="M2" value="14.226383056074397" />
+      <entry key="M5" value="14.684175791061547" />
+      <entry key="M10" value="14.841003150767182" />
+      <entry key="M15" value="14.893759399579404" />
+      <entry key="M30" value="14.94675793487557" />
+      <entry key="H1" value="14.973348448234868" />
+      <entry key="H2" value="14.98666658454661" />
+      <entry key="H4" value="14.993331381157883" />
+      <entry key="D1" value="14.998888297989762" />
+      <entry key="W1" value="14.999841178922821" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="0.0" />
+      <entry key="M5" value="0.0" />
+      <entry key="M10" value="0.0" />
+      <entry key="M15" value="0.0" />
+      <entry key="M30" value="0.0" />
+      <entry key="H1" value="0.0" />
+      <entry key="H2" value="0.0" />
+      <entry key="H4" value="0.0" />
+      <entry key="D1" value="0.0" />
+      <entry key="W1" value="0.0" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.9592641205207134" />
+      <entry key="MS500" value="1.0123706108187438" />
+      <entry key="S2" value="2.1751561617980943" />
+      <entry key="S5" value="5.252002296752513" />
+      <entry key="S10" value="8.385885912243278" />
+      <entry key="S30" value="12.19561526620302" />
+      <entry key="S60" value="13.502990262488295" />
+      <entry key="M2" value="14.225951935744705" />
+      <entry key="M5" value="14.683997383666629" />
+      <entry key="M10" value="14.840912924316203" />
+      <entry key="M15" value="14.89369901909359" />
+      <entry key="M30" value="14.946727629308374" />
+      <entry key="H1" value="14.973333266513771" />
+      <entry key="H2" value="14.986658986438343" />
+      <entry key="H4" value="14.993327580290147" />
+      <entry key="D1" value="14.998887664259785" />
+      <entry key="W1" value="14.999841088383794" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 4,
+  "fromUser": false
+}]]></component>
+  <component name="ProjectId" id="3NIcZ9aDExP8cpPJe1lSAfEIWHw" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "main",
+    "kotlin-language-version-configured": "true",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "onboarding.tips.debug.path": "/Users/mahadian/Documents/AI-SDLC-Java-Backend-Project/src/main/java/org/example/Main.java"
+  }
+}]]></component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-a203e0a19954-intellij.indexing.shared.core-IU-262.10968.63" />
+        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.10968.63" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="1afb24d1-c2e2-46fe-b08c-8d1343aacc4e" name="Changes" comment="" />
+      <created>1796938075170</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1796938075170</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/org/example/Main.java</url>
+          <line>13</line>
+          <option name="timeStamp" value="1" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+</project>
