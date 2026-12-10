@@ -1,68 +1,60 @@
-# Backend SDLC Multi-Agent Orchestrator
+# AI-SDLC-Java-Backend-Project
 
-An **AI-Native Backend SDLC Pipeline** built with **Java 21, Spring Boot 3.4, Gradle, and Testcontainers**. 
+Java 21 / Spring Boot 3.4 backend built and verified by a six-stage, multi-agent SDLC pipeline.
+Global rules for every stage live in [`AGENTS.md`](AGENTS.md). Each stage has its own `SKILL.md`
+under `sdlc-stages/`.
 
-Instead of letting a single LLM generate unverified code, this orchestrator enforces a deterministic **Coordinator–Implementor–Verifier (CIV)** workflow across 6 specialized stages—gating every AI-generated change behind OpenAPI contracts, zero-downtime database checks, TDD Testcontainers suites, and real-time FinOps budget caps.
+## Layout
 
----
+```
+AI-SDLC-Java-Backend-Project/
+├── AGENTS.md               # Global engineering & orchestration invariants (all stages)
+├── README.md
+├── build.gradle.kts        # Gradle build: unit (test) and integration (integrationTest) suites
+├── settings.gradle.kts
+├── gradlew / gradlew.bat   # Gradle wrapper (always use ./gradlew)
+├── gradle/wrapper/
+├── sdlc-stages/            # One directory per pipeline stage
+│   ├── 01-requirements-and-contract/   # Ticket -> 01-spec.json, OpenAPI, AsyncAPI
+│   ├── 02-database-and-migration/      # Spec -> Flyway migration + lock-risk check
+│   ├── 03-test-driven-verification/    # Failing JUnit 5 / Testcontainers tests
+│   ├── 04-backend-implementation/      # Production code to pass Stage 03 tests
+│   ├── 05-security-and-quality-gate/   # Independent build, SAST and spec audit
+│   └── 06-release-and-finops/          # PR summary, rollback runbook, FinOps report
+└── src/
+    ├── main/               # Application code and Flyway migrations
+    └── test/               # *Test.java (unit) and *IT.java (integration)
+```
 
-## Architecture & Pipeline Flow
-[Feature Ticket]
-│
-▼
-┌─────────────────┐
-│   COORDINATOR   │ ◄── Enforces AGENTS.md invariants, Git worktree isolation & USD token caps
-└────────┬────────┘
-│
-├──► 01. Requirements & Contract  ──► OpenAPI 3.1 + AsyncAPI specs
-├──► 02. Database & Migration     ──► Zero-downtime Flyway SQL + DDL lock linter
-├──► 03. TDD Verification (STLC)  ──► Failing JUnit 5 + Testcontainers (*IT.java)
-├──► 04. Backend Implementation   ──► Spring Boot code in isolated worktree (src/main)
-├──► 05. Security & Quality Gate  ──► Blind adversarial audit + ./gradlew clean check
-└──► 06. Release & FinOps         ──► PR summary, rollback plan & monthly AWS/GCP cost delta
+## Pipeline
 
+| Stage | Reads | Writes |
+|---|---|---|
+| 01 | ticket, existing code | `artifacts/01-spec.json`, `artifacts/01-openapi.yaml`, `artifacts/01-asyncapi.yaml` |
+| 02 | `01-spec.json` | `artifacts/02-schema-plan.json`, `src/main/resources/db/migration/V*.sql` |
+| 03 | Stage 01 and 02 artifacts | `artifacts/03-tdd-manifest.json`, `src/test/java/**` |
+| 04 | Stage 01 to 03 artifacts, failing tests | `artifacts/04-implementation-report.json`, `src/main/java/**` |
+| 05 | everything above, `git diff` | `artifacts/05-verification-report.json` |
+| 06 | all artifacts, `artifacts/pipeline-telemetry.json` | `artifacts/06-release-pr-summary.md`, `artifacts/06-finops-report.json` |
 
-### Why This Architecture?
-* **Eval-Driven Development (TDD First):** Stage `03` writes failing unit and Testcontainers (PostgreSQL + Kafka) tests *before* Stage `04` writes application code. Stage `04` is strictly blocked from editing `src/test/**`.
-* **Blind Adversarial Verification:** Stage `05` runs in a fresh context without seeing Stage `04`'s reasoning, auditing `git diff` against specs, security rules, and `./gradlew clean check`.
-* **FinOps & Cost Guardrails:** Tracks live token spend per stage against a hard USD budget cap (`max_retries = 3`) and calculates projected monthly cloud infrastructure deltas (RDS storage/IOPS, Kafka partitions) before human merge approval.
+All commands and paths in the stage skills are relative to this directory (the project root).
 
----
+## Build
 
-## Repository Structure
+```bash
+./gradlew clean build        # Build gate used by Stage 04 and Stage 05 (unit + integration tests)
+./gradlew test               # Unit tests only (*Test.java)
+./gradlew integrationTest    # Testcontainers integration tests only (*IT.java); requires Docker
+```
 
-backend-sdlc-orchestrator/
-├── AGENTS.md                                  # Global Java 21 / Spring Boot & security invariants
-├── build.gradle.kts                           # Java 21 + Spring Boot 3.4 + Testcontainers suites
-├── sdlc-stages/                               # Progressive-disclosure subagent skills
-│   ├── 01-requirements-and-contract/          # SKILL.md + OpenAPI 3.1 reference template
-│   ├── 02-database-and-migration/             # SKILL.md + PostgreSQL lock-risk bash linter
-│   ├── 03-test-driven-verification/           # SKILL.md (JUnit 5 & Testcontainers rules)
-│   ├── 04-backend-implementation/             # SKILL.md (Scoped src/main implementation)
-│   ├── 05-security-and-quality-gate/          # SKILL.md (SAST, CVE & spec compliance critic)
-│   └── 06-release-and-finops/                 # SKILL.md + deterministic cloud cost estimator
-└── orchestrator-core/                         # Java 21 state machine, Git worktree & budget engine
-Tech Stack
-Core Runtime: Java 21 (Virtual Threads), Spring Boot 3.4, Gradle (Kotlin DSL)
+## Stage helper scripts
 
-Verification & Testing: JUnit 5, AssertJ, Mockito, Testcontainers (PostgreSQL & Apache Kafka)
+```bash
+bash sdlc-stages/02-database-and-migration/scripts/check-lock-risk.sh src/main/resources/db/migration/V<version>__<description>.sql
 
-Resilience & Migrations: Resilience4j, Flyway, OpenAPI 3.1 / RFC 7807 ProblemDetail
-
-Agent Standards: AGENTS.md + stage-scoped SKILL.md contracts with deterministic Python/Bash validators
-
-Quick Start
-Prerequisites
-Java 21+
-
-Docker (required for Testcontainers PostgreSQL & Kafka suites)
-
-Python 3.10+ (for Stage 06 FinOps estimator)
-
-Run Verification Suite
-Bash
-# Run fast unit tests (*Test.java)
-./gradlew test
-
-# Run full build + Testcontainers integration tests (*IT.java)
-./gradlew clean check
+python3 sdlc-stages/06-release-and-finops/scripts/estimate-infra-delta.py \
+  --spec artifacts/01-spec.json \
+  --schema artifacts/02-schema-plan.json \
+  --telemetry artifacts/pipeline-telemetry.json \
+  --out artifacts/06-finops-report.json
+```
