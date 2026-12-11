@@ -32,15 +32,15 @@ def load_json(path: str, required: bool, label: str) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Estimate SDLC LLM & Cloud Infra FinOps Delta")
-    parser.add_argument("--spec", required=True, help="Path to artifacts/01-spec.json")
-    parser.add_argument("--schema", required=True, help="Path to artifacts/02-schema-plan.json")
-    parser.add_argument("--telemetry", required=True, help="Path to artifacts/pipeline-telemetry.json")
-    parser.add_argument("--out", required=True, help="Output path for artifacts/06-finops-report.json")
+    parser.add_argument("--spec", required=True, help="Path to artefacts/<TICKET_KEY>/01-spec.json")
+    parser.add_argument("--schema", required=True, help="Path to artefacts/<TICKET_KEY>/02-schema-plan.json")
+    parser.add_argument("--telemetry", required=False, default=None, help="Optional JSON telemetry ledger; omit when spend is tracked in the activity log")
+    parser.add_argument("--out", required=True, help="Output path for artefacts/<TICKET_KEY>/06-finops-report.json")
     args = parser.parse_args()
 
     spec = load_json(args.spec, required=True, label="Stage 01 spec")
     schema = load_json(args.schema, required=True, label="Stage 02 schema plan")
-    telemetry = load_json(args.telemetry, required=False, label="Coordinator telemetry")
+    telemetry = load_json(args.telemetry, required=False, label="Coordinator telemetry") if args.telemetry else {}
 
     if spec.get("status") != "COMPLETED":
         print(f"ERROR: Stage 01 spec status is {spec.get('status')!r}, expected 'COMPLETED'", file=sys.stderr)
@@ -83,6 +83,7 @@ def main() -> None:
     report = {
         "stage": "06-release-and-finops",
         "status": "AWAITING_HUMAN_APPROVAL",
+        "llm_pipeline_finops_note": "Per-stage model usage and cost are the USAGE lines of workflow_activity.log, rendered in run_summary.md.",
         "llm_pipeline_finops": {
             "budget_cap_usd": budget_cap,
             "total_llm_spend_usd": total_llm_spend,

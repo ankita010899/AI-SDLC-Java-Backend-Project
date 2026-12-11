@@ -1,6 +1,6 @@
 # AGENTS.md — Global Engineering & Orchestration Invariants
 
-This repository is governed by a deterministic **Backend SDLC Multi-Agent Orchestrator**. Every subagent invoked across stages `01` through `06` must obey these global constraints alongside its stage-specific `SKILL.md`.
+This repository is governed by a deterministic **Backend SDLC Multi-Agent Orchestrator**. Every subagent the coordinator invokes (`coordinator/subagents/<name>/`) must obey these global constraints alongside its own `agent.md` and `skill.md`.
 
 ---
 
@@ -22,12 +22,16 @@ This repository is governed by a deterministic **Backend SDLC Multi-Agent Orches
 ---
 
 ## 3. File System & Sandbox Boundaries
-- **Working Directory:** All paths and commands in every `SKILL.md` are relative to the repository root (the directory containing `AGENTS.md`, `build.gradle.kts`, and `sdlc-stages/`).
-- **Worktree Isolation:** Subagents operate exclusively inside an assigned temporary Git worktree. Never push directly to `main`, `master`, or `release/*`.
+- **Working Directory:** All paths and commands in every `agent.md`/`skill.md` are relative to the repository root (the directory containing `AGENTS.md`, `build.gradle.kts`, and `coordinator/`).
+- **Pipeline Input (`inputs/`, `default-fallback-ticket/`):** Human-authored only. The requirements-contract subagent reads the ticket named by `TICKET_PATH` and `inputs/context/**`; no agent may write there.
+- **Pipeline Output (`artefacts/<TICKET_KEY>/`):** Every stage writes its handoff artefacts here and reads only prior stages' artefacts from here. The activity log `workflow_activity.log` in that folder is the single record of what every agent did.
+- **Branch Isolation:** Every ticket runs on `feature/<TICKET_KEY>`. Agents never run `git commit` or `git push`; the workflow commits each stage's output, authored as that agent. Never push to `main`, `master`, or `release/*`.
+- **Publishing & Human Gate:** Only the release-finops subagent, via `scripts/open-pr.sh`, pushes the feature branch and opens the pull request, and only when `SDLC_PUBLISH=true`. The pull request review is the human gate: nothing in the pipeline ever merges, approves, or dismisses a review.
 - **Stage Scope Enforcement:**
-    - Stages `01` and `02` may only emit specification and migration artifacts.
-    - Stage `03` (TDD) may only create/edit files under `src/test/**`.
-    - Stage `04` (Implementation) may only create/edit files under `src/main/**`.
+    - requirements-contract and database-migration may only emit specification and migration artefacts (plus one new Flyway file).
+    - test-design may only create/edit files under `src/test/**`.
+    - backend-implementation may only create/edit files under `src/main/**` (never migrations, never `application-prod.yml`).
+    - quality-gate and release-finops write only their own artefacts. `scripts/check-stage-scope.sh` enforces all of this after every stage.
 - **Forbidden Paths:** Never read, modify, or log `.env`, `secrets/**`, `application-prod.yml`, or `.github/workflows/**`.
 
 ---
@@ -41,8 +45,8 @@ This repository is governed by a deterministic **Backend SDLC Multi-Agent Orches
 ---
 
 ## 5. FinOps & Execution Protocol
-- **Artifact-First Handoffs:** Do not pass conversational summaries between stages. Emit only the strict JSON/YAML/SQL/Code artifacts defined in your stage `SKILL.md`.
+- **Artefact-First Handoffs:** Do not pass conversational summaries between stages. Emit only the strict JSON/YAML/SQL/Code artefacts defined in your `skill.md`, and one `DONE`/`FAILED` line in the activity log.
 - **Token & Retry Discipline:**
-    - Maximum repair iterations per stage: **3 attempts**.
-    - If blocked by an ambiguous requirement, missing schema, or hard budget threshold, **halt immediately** and emit a structured `ESCALATE` status payload rather than guessing.
+    - Maximum build/repair iterations inside one stage: **3 attempts**; quality-gate fix rounds are bounded by the workflow (`SDLC_MAX_FIX_ROUNDS`).
+    - If blocked by an ambiguous requirement, missing schema, or budget threshold, **halt immediately**: emit the artefact with `"status": "ESCALATE"` and log `FAILED` with the reason rather than guessing. The failed run and its `run_summary.md` are how a human finds out.
 - **Cloud Cost Awareness:** Flag any design choice that introduces high-cardinality indexes, unbounded Kafka retention, or cross-AZ chatty RPC loops.

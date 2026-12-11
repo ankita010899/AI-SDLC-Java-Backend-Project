@@ -1,0 +1,164 @@
+name: Backend SDLC PR Review Gate
+
+# The human gate. A review on an SDLC pull request (label `sdlc`, branch `feature/<KEY>`) is recorded in the
+# ticket's activity log. "Request changes" with a comment loops: the implementation is revised (only what the
+# comment asks), re-verified, and the PR is updated. "Approve" is recorded; merging stays a human action.
+on:
+  pull_request_review:
+    types: [submitted]
+
+concurrency:
+  group: backend-sdlc
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+env:
+  ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+  GH_TOKEN: ${{ secrets.SDLC_GH_TOKEN || github.token }}
+  SDLC_BASE_BRANCH: ${{ github.event.pull_request.base.ref }}
+  SDLC_PUBLISH: "true"
+  AGENT_MODEL: ${{ vars.AGENT_MODEL }}
+  AGENT_MAX_BUDGET_USD: ${{ vars.AGENT_MAX_BUDGET_USD }}
+  AGENT_MAX_TURNS: ${{ vars.AGENT_MAX_TURNS }}
+
+jobs:
+  review:
+    if: contains(github.event.pull_request.labels.*.name, 'sdlc') && startsWith(github.event.pull_request.head.ref, 'feature/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      ticket_key: ${{ steps.decision.outputs.ticket_key }}
+      ticket_path: ${{ steps.decision.outputs.ticket_path }}
+      decision: ${{ steps.decision.outputs.decision }}
+      pr_url: ${{ steps.decision.outputs.pr_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+          fetch-depth: 0
+      - name: Record the reviewer's decision
+        id: decision
+        run: scripts/record-review.sh
+      - name: Plain-language summary
+        if: steps.decision.outputs.decision != 'none'
+        env:
+          TICKET_KEY: ${{ steps.decision.outputs.ticket_key }}
+          ARTEFACTS_BRANCH: ${{ github.event.pull_request.head.ref }}
+        run: scripts/render-summary.sh
+      # Only a rejection is committed to the PR branch: committing after an approval would push a new commit
+      # onto an approved PR and, under "dismiss stale approvals", undo the approval.
+      - name: Commit artefacts to the repo
+        if: steps.decision.outputs.decision == 'changes_requested'
+        env:
+          TICKET_KEY: ${{ steps.decision.outputs.ticket_key }}
+          ARTEFACTS_BRANCH: ${{ github.event.pull_request.head.ref }}
+        run: |
+          scripts/commit-artefacts.sh pr-reviewer "SDLC $TICKET_KEY: changes requested in review"
+
+  # ---------------------------------------------------------------
+  # Revision loop: implement (revision mode) -> verify -> release (updates the same PR)
+  # ---------------------------------------------------------------
+  implement:
+    needs: review
+    if: needs.review.outputs.decision == 'changes_requested'
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      TICKET_KEY: ${{ needs.review.outputs.ticket_key }}
+      TICKET_PATH: ${{ needs.review.outputs.ticket_path }}
+      ARTEFACTS_BRANCH: feature/${{ needs.review.outputs.ticket_key }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/sdlc-setup
+        with:
+          ticket_key: "${{ env.TICKET_KEY }}"
+          base_branch: "${{ env.SDLC_BASE_BRANCH }}"
+          need_docker: "true"
+      - name: Start this run's log (previous run goes to history/, rejection carried over)
+        run: scripts/start-run-log.sh
+      - name: Coordinator -> backend-implementation subagent (revision)
+        timeout-minutes: 70
+        run: |
+          scripts/activity-log.sh coordinator START "run ${{ github.run_id }}: pull_request_review, revision requested on ${{ needs.review.outputs.pr_url }}"
+          scripts/run-coordinator.sh implement
+      - name: Log failure
+        if: failure()
+        run: scripts/activity-log.sh coordinator FAILED "implement (revision) stage failed" || true
+      - name: Plain-language summary
+        if: always()
+        run: scripts/render-summary.sh "artefacts/$TICKET_KEY/04-implementation-report.json"
+      - name: Commit artefacts to the repo
+        if: always()
+        run: |
+          scripts/commit-artefacts.sh backend-implementation "SDLC $TICKET_KEY: revision after PR review"
+
+  verify:
+    needs: [review, implement]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      TICKET_KEY: ${{ needs.review.outputs.ticket_key }}
+      TICKET_PATH: ${{ needs.review.outputs.ticket_path }}
+      ARTEFACTS_BRANCH: feature/${{ needs.review.outputs.ticket_key }}
+      MAX_FIX_ROUNDS: ${{ vars.SDLC_MAX_FIX_ROUNDS || '2' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/sdlc-setup
+        with:
+          ticket_key: "${{ env.TICKET_KEY }}"
+          base_branch: "${{ env.SDLC_BASE_BRANCH }}"
+          need_docker: "true"
+      - name: Coordinator -> quality-gate subagent
+        timeout-minutes: 115
+        run: |
+          scripts/activity-log.sh coordinator START "stage: verify (after revision)"
+          scripts/run-coordinator.sh verify
+      - name: Log failure
+        if: failure()
+        run: scripts/activity-log.sh coordinator FAILED "verify stage failed" || true
+      - name: Plain-language summary
+        if: always()
+        run: scripts/render-summary.sh "artefacts/$TICKET_KEY/05-verification-report.json"
+      - name: Commit artefacts to the repo
+        if: always()
+        run: |
+          scripts/commit-artefacts.sh quality-gate "SDLC $TICKET_KEY: quality gate after revision"
+
+  release:
+    needs: [review, verify]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TICKET_KEY: ${{ needs.review.outputs.ticket_key }}
+      TICKET_PATH: ${{ needs.review.outputs.ticket_path }}
+      ARTEFACTS_BRANCH: feature/${{ needs.review.outputs.ticket_key }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/sdlc-setup
+        with:
+          ticket_key: "${{ env.TICKET_KEY }}"
+          base_branch: "${{ env.SDLC_BASE_BRANCH }}"
+      - name: Coordinator -> release-finops subagent (updates the PR)
+        timeout-minutes: 15
+        run: |
+          scripts/activity-log.sh coordinator START "stage: release (after revision)"
+          scripts/run-coordinator.sh release
+      - name: Log failure
+        if: failure()
+        run: scripts/activity-log.sh coordinator FAILED "release stage failed" || true
+      - name: Plain-language summary
+        if: always()
+        run: scripts/render-summary.sh "artefacts/$TICKET_KEY/06-release-pr-summary.md"
+      - name: Commit artefacts to the repo
+        if: always()
+        run: |
+          scripts/commit-artefacts.sh release-finops "SDLC $TICKET_KEY: revised release package; awaiting human review"

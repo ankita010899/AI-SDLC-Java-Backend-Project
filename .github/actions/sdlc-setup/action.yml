@@ -1,0 +1,37 @@
+name: SDLC stage setup
+description: Put the job on feature/<TICKET_KEY>, install JDK 21, Gradle, Python and Claude Code, and verify Docker.
+inputs:
+  ticket_key:
+    required: true
+  base_branch:
+    required: true
+  need_docker:
+    required: false
+    default: "false"
+runs:
+  using: composite
+  steps:
+    - name: Check out feature branch
+      shell: bash
+      env:
+        TICKET_KEY: ${{ inputs.ticket_key }}
+        SDLC_BASE_BRANCH: ${{ inputs.base_branch }}
+      run: scripts/checkout-feature-branch.sh
+    - uses: actions/setup-java@v4
+      with:
+        distribution: temurin
+        java-version: "21"
+    - uses: gradle/actions/setup-gradle@v4
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Verify Docker (Testcontainers)
+      if: inputs.need_docker == 'true'
+      shell: bash
+      run: docker info > /dev/null && echo "docker ok"
+    - name: Install Claude Code
+      shell: bash
+      run: |
+        curl -fsSL https://claude.ai/install.sh | bash
+        echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+        "$HOME/.local/bin/claude" --version

@@ -45,3 +45,5 @@ bin/
 ### Local secrets ###
 .env
 secrets/
+__pycache__/
+*.pyc

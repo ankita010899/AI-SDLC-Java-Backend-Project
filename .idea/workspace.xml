@@ -5,8 +5,49 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="1afb24d1-c2e2-46fe-b08c-8d1343aacc4e" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.github/actions/sdlc-setup/action.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.github/workflows/sdlc-pipeline.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.github/workflows/sdlc-pr-review.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/artefacts/README.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/artefacts/processed_tickets.tsv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/coordinator/agent.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/coordinator/skill.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/coordinator/subagents/backend-implementation/agent.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/coordinator/subagents/database-migration/agent.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/coordinator/subagents/quality-gate/agent.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/coordinator/subagents/release-finops/agent.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/coordinator/subagents/release-finops/skill.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/coordinator/subagents/requirements-contract/agent.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/coordinator/subagents/test-design/agent.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/default-fallback-ticket/ticket.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/inputs/context/.gitkeep" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/inputs/tickets/README.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/scripts/activity-log.sh" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/scripts/check-stage-scope.sh" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/scripts/checkout-feature-branch.sh" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/scripts/cleanup-stale-agents.sh" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/scripts/commit-artefacts.sh" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/scripts/discover-ticket.sh" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/scripts/open-pr.sh" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/scripts/record-review.sh" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/scripts/record-usage.sh" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/scripts/render-summary.sh" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/scripts/run-coordinator.sh" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/scripts/start-run-log.sh" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/scripts/validate-artefact.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/AGENTS.md" beforeDir="false" afterPath="$PROJECT_DIR$/AGENTS.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sdlc-stages/01-requirements-and-contract/SKILL.md" beforeDir="false" afterPath="$PROJECT_DIR$/coordinator/subagents/requirements-contract/skill.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sdlc-stages/01-requirements-and-contract/references/openapi-template.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/coordinator/subagents/requirements-contract/references/openapi-template.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sdlc-stages/02-database-and-migration/SKILL.md" beforeDir="false" afterPath="$PROJECT_DIR$/coordinator/subagents/database-migration/skill.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sdlc-stages/02-database-and-migration/scripts/check-lock-risk.sh" beforeDir="false" afterPath="$PROJECT_DIR$/coordinator/subagents/database-migration/scripts/check-lock-risk.sh" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sdlc-stages/03-test-driven-verification/SKILL.md" beforeDir="false" afterPath="$PROJECT_DIR$/coordinator/subagents/test-design/skill.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sdlc-stages/04-backend-implementation/SKILL.md" beforeDir="false" afterPath="$PROJECT_DIR$/coordinator/subagents/backend-implementation/skill.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sdlc-stages/05-security-and-quality-gate/SKILL.md" beforeDir="false" afterPath="$PROJECT_DIR$/coordinator/subagents/quality-gate/skill.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sdlc-stages/06-release-and-finops/SKILL.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/sdlc-stages/06-release-and-finops/scripts/estimate-infra-delta.py" beforeDir="false" afterPath="$PROJECT_DIR$/coordinator/subagents/release-finops/scripts/estimate-infra-delta.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -56,23 +97,23 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000000012376054" />
-      <entry key="MS500" value="1.0207931570164237" />
-      <entry key="S2" value="2.1791072015373403" />
-      <entry key="S5" value="5.255645545036109" />
-      <entry key="S10" value="8.388836770381666" />
-      <entry key="S30" value="12.197077866348426" />
-      <entry key="S60" value="13.503805657941143" />
-      <entry key="M2" value="14.226383056074397" />
-      <entry key="M5" value="14.684175791061547" />
-      <entry key="M10" value="14.841003150767182" />
-      <entry key="M15" value="14.893759399579404" />
-      <entry key="M30" value="14.94675793487557" />
-      <entry key="H1" value="14.973348448234868" />
-      <entry key="H2" value="14.98666658454661" />
-      <entry key="H4" value="14.993331381157883" />
-      <entry key="D1" value="14.998888297989762" />
-      <entry key="W1" value="14.999841178922821" />
+      <entry key="MS100" value="1.369527480000282" />
+      <entry key="MS500" value="2.9588443070051156" />
+      <entry key="S2" value="9.63971982693221" />
+      <entry key="S5" value="18.186459351875108" />
+      <entry key="S10" value="25.209579913530654" />
+      <entry key="S30" value="33.61130070375618" />
+      <entry key="S60" value="36.56124255195578" />
+      <entry key="M2" value="38.213381770236445" />
+      <entry key="M5" value="39.26835005811203" />
+      <entry key="M10" value="39.631265543914324" />
+      <entry key="M15" value="39.753524734390126" />
+      <entry key="M30" value="39.8764347708829" />
+      <entry key="H1" value="39.93813521345139" />
+      <entry key="H2" value="39.969047029504424" />
+      <entry key="H4" value="39.98451836616204" />
+      <entry key="D1" value="39.99741901224769" />
+      <entry key="W1" value="39.9996312699381" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -94,23 +135,23 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9592641205207134" />
-      <entry key="MS500" value="1.0123706108187438" />
-      <entry key="S2" value="2.1751561617980943" />
-      <entry key="S5" value="5.252002296752513" />
-      <entry key="S10" value="8.385885912243278" />
-      <entry key="S30" value="12.19561526620302" />
-      <entry key="S60" value="13.502990262488295" />
-      <entry key="M2" value="14.225951935744705" />
-      <entry key="M5" value="14.683997383666629" />
-      <entry key="M10" value="14.840912924316203" />
-      <entry key="M15" value="14.89369901909359" />
-      <entry key="M30" value="14.946727629308374" />
-      <entry key="H1" value="14.973333266513771" />
-      <entry key="H2" value="14.986658986438343" />
-      <entry key="H4" value="14.993327580290147" />
-      <entry key="D1" value="14.998887664259785" />
-      <entry key="W1" value="14.999841088383794" />
+      <entry key="MS100" value="1.3345764575100376" />
+      <entry key="MS500" value="2.944121987531319" />
+      <entry key="S2" value="9.625777092631647" />
+      <entry key="S5" value="18.174748329647947" />
+      <entry key="S10" value="25.201084322025178" />
+      <entry key="S30" value="33.60739389197261" />
+      <entry key="S60" value="36.55909818431053" />
+      <entry key="M2" value="38.212255886566545" />
+      <entry key="M5" value="39.26788595653262" />
+      <entry key="M10" value="39.63103112558544" />
+      <entry key="M15" value="39.75336792357141" />
+      <entry key="M30" value="39.87635609803716" />
+      <entry key="H1" value="39.93809580989224" />
+      <entry key="H2" value="39.96902731090595" />
+      <entry key="H4" value="39.984508502653746" />
+      <entry key="D1" value="39.997417367744674" />
+      <entry key="W1" value="39.99963103499477" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -122,25 +163,25 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/Users/mahadian/Documents/AI-SDLC-Java-Backend-Project&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;onboarding.tips.debug.path&quot;: &quot;/Users/mahadian/Documents/AI-SDLC-Java-Backend-Project/src/main/java/org/example/Main.java&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "feature/create-order",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "/Users/mahadian/Documents/AI-SDLC-Java-Backend-Project",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "onboarding.tips.debug.path": "/Users/mahadian/Documents/AI-SDLC-Java-Backend-Project/src/main/java/org/example/Main.java"
   }
-}</component>
+}]]></component>
   <component name="RunManager">
     <configuration default="true" type="JetRunConfigurationType">
       <module name="AI-SDLC-Java-Backend-Project" />
