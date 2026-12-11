@@ -112,3 +112,12 @@ src/main, src/test                      the Spring Boot service the agents build
 | `scripts/cleanup-stale-agents.sh` | Stops agent processes left over from earlier runs (self-hosted runners) |
 | `coordinator/subagents/database-migration/scripts/check-lock-risk.sh` | Static PostgreSQL lock-contention and destructive-DDL linter |
 | `coordinator/subagents/release-finops/scripts/estimate-infra-delta.py` | Deterministic monthly cloud cost delta from the spec and schema plan |
+
+
+## Roadmap: Stage 07 — Autonomous Canary & Observability Gate
+
+Next milestone extending the CIV pipeline from PR approval into production operations:
+
+* **Contract-Driven Observability-as-Code:** Auto-generate OpenTelemetry instrumentation checks, Prometheus alerting rules (p99 latency, 5xx burn rate, Kafka consumer lag), and Grafana dashboard JSON from `01-openapi.yaml` and `01-asyncapi.yaml`.
+* **Progressive Canary Orchestration:** An SRE subagent shifts production traffic incrementally (`5% → 25% → 50% → 100%`) via Argo Rollouts / Kubernetes ingress weights while polling live SLO health windows.
+* **Automated SLO Rollback & Incident Brief:** Automatically halts rollout and reverts traffic on SLO breach, emitting a root-cause diagnostic artifact tied back to the originating commit and PR.
